@@ -1,11 +1,11 @@
-import Header from "./Header";
-import CardPizza from "./CardPizza";
+import Header from "../components/Header"
+import CardPizza from "../components/CardPizza";
 import pizzaBanner from "../assets/images/banner.jpg";
 import { consultarApi } from "../pizzas";
 import { useState, useEffect } from "react";
 
 
-const Home = () => {
+const HomePage = () => {
 const [info, setInfo] = useState([])
 
 const getData = async () => {
@@ -49,4 +49,4 @@ useEffect(() =>{
     )
 }
 
-export default Home;
+export default HomePage;

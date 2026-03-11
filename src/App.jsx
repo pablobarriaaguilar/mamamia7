@@ -2,37 +2,73 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import Footer from './components/Footer'
-import Home from './components/Home'
+import HomePage from './pages/HomePage'
 import Nav from './components/Nav'
-import Formulario from './components/Formulario'
-import Login from './components/Login'
-import Cart from './components/Cart'
+import CartPage from './pages/CartPage'
+import LoginPage from './pages/LoginPage'
+import FormularioPage from './pages/Formulario'
+import ProfilePage from './pages/ProfilePage'
+import LogoutPage from './pages/LogoutPage'
 import Pizza from './components/Pizza'
+import { Route, Routes } from 'react-router-dom'
+
 import './App.css'
+
 import 'bootstrap/dist/css/bootstrap.min.css';
+import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <>
-        <Nav />
-        <div>
- {/* <Home /> */}
-      </div>
 
+<>
+<Nav />
+<Routes>
+<Route
+path="/"
+element={<HomePage />}
+/>
 
-{/* <RegisterPage /> */}
-{/* <LoginPage /> */}
+<Route
+path="/login"
+element={<LoginPage />}
+/>
 
-{/*  <Cart /> */}
-      <div>
+<Route
+path="/register"
+element={<FormularioPage />}
+/>
 
-<Pizza />
-        <Footer />
-      </div>
-      
-    </>
+<Route
+path="/profile"
+element={<ProfilePage />}
+/>
+
+<Route
+path="/logout"
+element={<LogoutPage />}
+/>
+
+<Route
+path="/cart"
+element={<CartPage />}
+/>
+
+<Route
+path="/pizza/p001"
+element={<Pizza />}
+/>
+
+<Route
+path="*"
+element={<NotFoundPage />}
+/>
+
+</Routes>
+</>
+
+    
   )
 }
 

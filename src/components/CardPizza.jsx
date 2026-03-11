@@ -1,3 +1,4 @@
+import { useState } from "react";
 const CardPizza = ({name, price, ingredients, img, descripcion}) =>{
   const [info, setInfo] = useState([])
     return (

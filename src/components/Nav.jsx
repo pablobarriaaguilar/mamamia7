@@ -1,8 +1,8 @@
 import React from 'react';
-
+import { Link } from 'react-router-dom';
 const Nav = () => {
   const total = 25000;
-  const token = false;
+  const token = true;
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -25,25 +25,40 @@ const Nav = () => {
         
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
             <li className="nav-item">
-              <a className="nav-link border border-secondary rounded me-2" href="#">🍕 Home</a>
+              <Link to= "/"
+              className='nav-link border border-secondary rounded me-2'>
+              🍕 Home
+              </Link>
             </li>
 
             {token ? (
               <>
                 <li className="nav-item">
-                  <a className="nav-link border border-secondary rounded me-2" href="#">🔓 Profile</a>
+                  <Link to="/profile" className='nav-link border border-secondary rounded me-2'>
+                  🔓 Profile
+                  </Link>
+                
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link border border-secondary rounded" href="#">🔒 Logout</a>
+                  <Link to="/logout" className='nav-link border border-secondary rounded'>
+                  🔒 Logout
+                  </Link>
+  
                 </li>
               </>
             ) : (
               <>
                 <li className="nav-item">
-                  <a className="nav-link border border-secondary rounded me-2" href="#">🔐 Login</a>
+                  <Link to="/login" className='nav-link border border-secondary rounded me-2'>
+                  🔐 Login
+                  </Link>
+               
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link border border-secondary rounded" href="#">🔐 Register</a>
+                  <Link to="/register" className='nav-link border border-secondary rounded'>
+                  🔐 Register
+                  </Link>
+                  
                 </li>
               </>
             )}
@@ -52,9 +67,10 @@ const Nav = () => {
     
           <span className="navbar-nav">
             <li className="nav-item">
-              <a className="nav-link border border-info rounded text-info fw-bold" href="#">
-                🛒 Total: ${total.toLocaleString('es-CL')}
-              </a>
+              <Link to="/cart" className='nav-link border border-secondary rounded'>
+              🛒 Total: ${total.toLocaleString('es-CL')}
+                  </Link>
+              
             </li>
           </span>
         </div>

@@ -1,7 +1,7 @@
 import { pizzaCart } from "../pizzas";
 import { useState } from "react";
 
-const Cart = () => {
+const CartPage = () => {
     const [cart, setCart] = useState(pizzaCart);
 
    
@@ -53,4 +53,4 @@ const Cart = () => {
     );
 };
 
-export default Cart;
+export default CartPage;
