@@ -11,6 +11,7 @@ import ProfilePage from './pages/ProfilePage'
 import LogoutPage from './pages/LogoutPage'
 import Pizza from './components/Pizza'
 import { Route, Routes } from 'react-router-dom'
+import CartProvider from './context/CartContext'
 
 import './App.css'
 
@@ -23,6 +24,7 @@ function App() {
   return (
 
 <>
+<CartProvider>
 <Nav />
 <Routes>
 <Route
@@ -66,6 +68,7 @@ element={<NotFoundPage />}
 />
 
 </Routes>
+</CartProvider>
 </>
 
     

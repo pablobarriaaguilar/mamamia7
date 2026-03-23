@@ -1,7 +1,8 @@
-import React from 'react';
+import React , { useContext } from 'react';
 import { Link } from 'react-router-dom';
+import { CartContext } from '../context/CartContext';
 const Nav = () => {
-  const total = 25000;
+  const { total } = useContext(CartContext);
   const token = true;
 
   return (
@@ -68,7 +69,7 @@ const Nav = () => {
           <span className="navbar-nav">
             <li className="nav-item">
               <Link to="/cart" className='nav-link border border-secondary rounded'>
-              🛒 Total: ${total.toLocaleString('es-CL')}
+              🛒 Total: ${total}
                   </Link>
               
             </li>

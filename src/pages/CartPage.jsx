@@ -1,25 +1,18 @@
 import { pizzaCart } from "../pizzas";
 import { useState } from "react";
+import React, { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
 
 const CartPage = () => {
-    const [cart, setCart] = useState(pizzaCart);
-
-   
-    const aumentarCantidad = (id) => {
-        setCart(cart.map((pizza) => 
-            pizza.id === id ? { ...pizza, count: pizza.count + 1 } : pizza
-        ));
-    };
-
-  
-    const disminuirCantidad = (id) => {
-        setCart(cart.map((pizza) => 
-            pizza.id === id ? { ...pizza, count: pizza.count - 1 } : pizza
-        ).filter(pizza => pizza.count >= 0)); 
-    };
+    const { cart, total, agregarAlCarrito, disminuirCantidad } = useContext(CartContext);
 
 
-    const total = cart.reduce((acc, p) => acc + (p.price * p.count), 0);
+
+
+
+
+
+
 
     return (
         <div className="container mt-5" style={{ maxWidth: '600px' }}>
@@ -33,14 +26,14 @@ const CartPage = () => {
                     </div>
                     <div className="d-flex align-items-center">
                         <span className="me-3 fw-bold">${el.price.toLocaleString()}</span>
-                        
-                        
+
+
                         <button className="btn btn-outline-danger btn-sm px-2" onClick={() => disminuirCantidad(el.id)}>-</button>
-                        
+
                         <span className="mx-3 fw-bold">{el.count}</span>
-                        
-                        
-                        <button className="btn btn-outline-primary btn-sm px-2" onClick={() => aumentarCantidad(el.id)}>+</button>
+
+
+                        <button className="btn btn-outline-primary btn-sm px-2" onClick={() => agregarAlCarrito(el)}>+</button>
                     </div>
                 </div>
             ))}
