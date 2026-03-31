@@ -1,18 +1,12 @@
-import { pizzaCart } from "../pizzas";
-import { useState } from "react";
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
+import { UserContext } from '../context/UserContext'; // 1. Importar UserContext
 
 const CartPage = () => {
     const { cart, total, agregarAlCarrito, disminuirCantidad } = useContext(CartContext);
-
-
-
-
-
-
-
-
+    
+    // 2. Consumir el token desde UserContext
+    const { token } = useContext(UserContext);
 
     return (
         <div className="container mt-5" style={{ maxWidth: '600px' }}>
@@ -27,11 +21,9 @@ const CartPage = () => {
                     <div className="d-flex align-items-center">
                         <span className="me-3 fw-bold">${el.price.toLocaleString()}</span>
 
-
                         <button className="btn btn-outline-danger btn-sm px-2" onClick={() => disminuirCantidad(el.id)}>-</button>
 
                         <span className="mx-3 fw-bold">{el.count}</span>
-
 
                         <button className="btn btn-outline-primary btn-sm px-2" onClick={() => agregarAlCarrito(el)}>+</button>
                     </div>
@@ -40,7 +32,18 @@ const CartPage = () => {
 
             <div className="mt-4">
                 <h2 className="fw-bold">Total: ${total.toLocaleString()}</h2>
-                <button className="btn btn-dark mt-2 px-4">Pagar</button>
+                
+            
+                <button 
+                    className={`btn mt-2 px-4 ${token ? 'btn-dark' : 'btn-outline-secondary disabled'}`} 
+                    disabled={!token}
+                >
+                    {token ? "Pagar" : "Inicia sesión para pagar"}
+                </button>
+                
+                {!token && (
+                    <p className="text-danger small mt-2">haz login</p>
+                )}
             </div>
         </div>
     );

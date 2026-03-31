@@ -1,11 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react"; // Importamos useContext
+import { useParams } from "react-router-dom";
+import { CartContext } from "../context/CartContext"; // Importamos tu contexto del carrito
 
 const Pizza = () => {
   const [info, setInfo] = useState(null);
+  const { id } = useParams();
+  
+
+  const { agregarAlCarrito } = useContext(CartContext);
 
   const consultarApi = async () => {
     try {
-      const url = "http://localhost:5000/api/pizzas/p001";
+      const url = `http://localhost:5000/api/pizzas/${id}`;
       const response = await fetch(url);
       const data = await response.json();
       setInfo(data);
@@ -16,7 +22,7 @@ const Pizza = () => {
 
   useEffect(() => {
     consultarApi();
-  }, []);
+  }, [id]);
 
   if (!info) {
     return (
@@ -32,17 +38,16 @@ const Pizza = () => {
     <div className="container my-5">
       <div className="card mb-3 shadow-sm border-0 overflow-hidden" style={{ maxWidth: "900px", margin: "auto" }}>
         <div className="row g-0 align-items-center">
-    
+          
           <div className="col-md-5">
             <img 
               src={info.img} 
               alt={info.name} 
               className="img-fluid h-100 w-100" 
-              style={{ objectFit: "cover", minHeight: "300px" }} 
+              style={{ objectFit: "cover", minHeight: "400px" }} 
             />
           </div>
 
-    
           <div className="col-md-7">
             <div className="card-body p-4">
               <h2 className="card-title text-capitalize fw-bold mb-3">{info.name}</h2>
@@ -61,11 +66,16 @@ const Pizza = () => {
 
               <div className="d-flex justify-content-between align-items-center mt-auto">
                 <h3 className="text-danger fw-bold mb-0">
-                  ${info.price.toLocaleString()}
+                  ${info.price?.toLocaleString('es-CL')}
                 </h3>
                 <div className="d-flex gap-2">
-                  <button className="btn btn-outline-secondary btn-sm px-3">Ver más 👀</button>
-                  <button className="btn btn-dark btn-sm px-3">Añadir 🛒</button>
+
+                  <button 
+                    className="btn btn-dark btn-sm px-4 py-2"
+                    onClick={() => agregarAlCarrito(info)}
+                  >
+                    Añadir 🛒
+                  </button>
                 </div>
               </div>
             </div>
